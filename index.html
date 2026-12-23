@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pore &amp; Pop: 肌肤解压所 — 3D 美容诊所体验</title>
+  <link rel="stylesheet" href="./styles/clinic-ui.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="clinic-canvas"></canvas>
+  <div id="bokeh-vignette"></div>
+  <div id="macro-reticle"></div>
+
+  <header class="hud-top">
+    <div class="hud-group">
+      <div class="pill">
+        <span class="brand-title">Pore &amp; Pop</span>
+        <span class="phase-badge">肌肤解压所 · 3D</span>
+        <span id="hud-client-name" style="font-size:12.5px;font-weight:600;">青春少年</span>
+      </div>
+      <div class="pill" style="font-size:12px;color:var(--text-sub);">
+        <span id="hud-state-label">第一幕 · 顾客到店</span>
+      </div>
+      <div class="pill" style="font-size:12px;color:var(--text-sub);">
+        <span>剩余瑕疵</span>
+        <strong id="hud-blemish-count" style="color:var(--text-main);">0 / 0</strong>
+      </div>
+    </div>
+
+    <div class="hud-group">
+      <button id="btn-exit-macro" class="btn-glass" style="display:none;">← 返回全脸视角</button>
+      <button id="btn-respawn" class="btn-glass" title="重新生成瑕疵">焕新瑕疵</button>
+      <button id="btn-replay" class="btn-glass">重播入场演出</button>
+      <button id="btn-ambient" class="btn-glass">环境音: 关</button>
+      <button id="btn-mute" class="btn-glass">音效 开</button>
+    </div>
+  </header>
+
+  <div id="cta-wrap" class="cta-wrap">
+    <button id="btn-activate-light" class="cta-light-btn">✨ 开启补光灯</button>
+  </div>
+
+  <div id="subtitle-box" class="subtitle-box">“叮咚~” 欢迎光临肌肤解压所。</div>
+
+  <footer class="dock-bottom">
+    <div id="char-rack" class="rack"></div>
+
+    <div class="dock-right">
+      <div id="zone-rack" class="rack zone-rack"></div>
+
+      <div id="tool-rack" class="rack tool-rack">
+        <button class="tool-btn active" data-tool="finger" title="指腹挤压 (快捷键 1)">
+          <span class="tool-key">1</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M8 19V9.5a2 2 0 1 1 4 0V14m0-4.5a2 2 0 1 1 4 0V19" stroke="#f0c28b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>指腹</span>
+        </button>
+
+        <button class="tool-btn" data-tool="extractor" title="不锈钢粉刺针 (快捷键 2)">
+          <span class="tool-key">2</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20L15.5 8.5" stroke="#dbe5f0" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="18" cy="6" rx="2.3" ry="1.4" transform="rotate(-45 18 6)" stroke="#ffffff" stroke-width="1.6"/>
+          </svg>
+          <span>粉刺针</span>
+        </button>
+
+        <button class="tool-btn" data-tool="swab" title="无菌护理棉签 (快捷键 3)">
+          <span class="tool-key">3</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 19L15.5 8.5" stroke="#d8b992" stroke-width="2" stroke-linecap="round"/>
+            <rect x="14.2" y="4.2" width="5.8" height="3.6" rx="1.8" transform="rotate(-45 17.1 6)" fill="#fffaf5" stroke="#e4d6c8" stroke-width="1"/>
+          </svg>
+          <span>棉签</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div id="file-warning">
+    <div class="warn-card">
+      <h3 style="color:var(--gold);margin-bottom:8px;">请通过本地 HTTP 服务启动</h3>
+      <p style="font-size:13px;color:var(--text-sub);">
+        当前工程采用模块化 ES Module 架构，浏览器禁止直接通过 <code>file://</code> 协议加载模块。<br/><br/>
+        请双击项目目录中的 <strong>启动本地服务.bat</strong>，或运行 <code>npm run dev</code> 启动。
+      </p>
+    </div>
+  </div>
+
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.getElementById('file-warning').classList.add('show');
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
